@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf6ff">
+<title>С Новым годом, Вера Сергеевна!</title>
+<link rel="preload" href="vera-table.png" as="image">
+<link rel="preload" href="nunito.woff" as="font" crossorigin>
+<link rel="preload" href="caveat.woff" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" id="gamecss" href="arcade.css" media="not all">
+</head>
+<body data-page="story" data-stage="hello" data-level="0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="spoke" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 32V3M23 9L32 17 41 9"/></g>
+  <symbol id="flake" viewBox="0 0 64 64"><use href="#spoke"/><use href="#spoke" transform="rotate(60 32 32)"/><use href="#spoke" transform="rotate(120 32 32)"/><use href="#spoke" transform="rotate(180 32 32)"/><use href="#spoke" transform="rotate(240 32 32)"/><use href="#spoke" transform="rotate(300 32 32)"/></symbol>
+  <symbol id="spark" viewBox="0 0 36 44"><path fill="currentColor" d="M16 3Q18 -2 20 3C21 14 24 18 34 20Q38 22 34 24C23 26 21 30 20 41Q18 46 16 41C14 29 12 26 2 24Q-2 22 2 20C12 18 15 14 16 3"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M4 5v6h6M4.5 10A8 8 0 1 1 6 17" /></symbol>
+ </defs>
+</svg>
+<div id="sky" hidden aria-hidden="true"></div>
+<div id="scene" aria-hidden="true">
+ <div id="doodles"></div>
+ <svg class="banks" preserveAspectRatio="none" viewBox="0 0 1440 155">
+  <path fill="#d6ebff" d="M0 30C300 38 310 170 810 93S1280 29 1440 57V155H0Z"/>
+  <path fill="#e2f2ff" d="M0 80Q160 48 530 103T1120 88Q1345 6 1440 12V155H0Z"/>
+  <path fill="white" d="M0 51C168 36 368 160 788 116S1250 43 1440 75V155H0Z"/>
+ </svg>
+ <div id="spruce" class="addition"></div>
+ <div id="tree" class="addition"></div>
+ <div id="lights" class="addition"></div>
+ 
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header id="top">
+ <div class="year"><svg aria-hidden="true"><use href="#flake"/></svg>2027</div>
+ <nav aria-label="Настройки">
+  <button id="chapters" class="utility" aria-label="К этапам" title="К этапам" hidden><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+  <button id="sound" class="utility" aria-label="Звуковые эффекты" aria-pressed="false" title="Включить звук">
+   <svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
+  </button>
+  <button id="reset" class="utility" aria-label="Начать заново" title="Начать заново"><svg viewBox="0 0 24 24"><use href="#rewind"/></svg></button>
+ </nav>
+</header>
+<main id="story">
+ <div class="letter" id="letter" aria-hidden="true">
+  <svg viewBox="0 0 264 174" fill="none" stroke="#193459" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+   <ellipse fill="#bdddfb" opacity=".62" stroke="none" cx="132" cy="160" rx="77" ry="6"/>
+   <g transform="rotate(-7 132 88)">
+    <path d="M55 69L119 19Q131 9 145 19L208 69V139Q208 148 199 148H64Q55 148 55 139Z" fill="#448ef7"/>
+    <path d="M71 93V44Q71 39 77 39H188Q193 39 193 44V96L138 135Z" fill="#fffdf7"/>
+    <path d="M85 55H113M85 66H102" stroke="#abcbee" stroke-width="4"/>
+    <g transform="translate(132 75)"><path fill="#fb525d" d="M0 22C-44 -1 -18 -34 0 -13C17 -34 44 -1 0 22Z"/><path d="M-15 -6Q-14 -12 -8 -10" stroke="#ffc7bc"/></g>
+    <path d="M55 69L132 112L208 69V139Q208 148 199 148H64Q55 148 55 139Z" fill="#93cdff"/>
+    <path d="M58 145L121 104Q132 97 143 104L205 145Q203 148 199 148H64Q59 148 58 145Z" fill="#d9edff"/>
+    <path d="M84 139l10 -7m71 4 11 7" stroke="#fff" stroke-width="5"/>
+    <path d="M172 44l1 -5" stroke="none"/>
+   </g>
+   <g stroke="none" fill="#ffbd26"><use href="#spark" x="23" y="48" width="22" height="28" color="#ffbe20"/><use href="#spark" x="207" y="12" width="19" height="24" color="#ffbe20"/><use href="#spark" x="226" y="101" width="22" height="27" color="#ffbe20"/></g>
+   <path d="M56 44l-6 -10M66 40l1 -12M222 68l10 -4" stroke="#3788ee" stroke-width="4"/>
+  </svg>
+ </div>
+ <h1 aria-live="polite" aria-atomic="true" id="line">Вера Сергеевна, <em>с Новым годом!</em></h1>
+ <div id="actions">
+  <button id="answer" class="primary"><img src="vera.svg" alt=""><span>Спасибо, Сонечка</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4L3 12Q1 13 4 14L12 16L15 24Q16 27 17 24L25 4Q25 3 24 4ZM12 16L24 4"/></svg></button>
+  <div id="choice" hidden><button class="primary" id="yes">Да</button><button class="primary" id="no">Нет</button></div>
+  <button class="primary" id="next" aria-label="Продолжить" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 30 30"><path d="M4 15H26M16 5L26 15L16 25"/></svg></button>
+  <button class="primary" id="count" hidden>5</button>
+  <button id="toGames" class="primary" hidden>К мини-играм <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 30 30"><path d="M4 15H26M16 5L26 15L16 25"/></svg></button>
+  <button id="return" hidden>К этапам</button>
+ </div>
+</main>
+<main id="arcade" hidden></main>
+<main id="party" hidden>
+ <h1 id="closing" tabindex="-1">Накроем <em>на стол?</em></h1>
+ <div id="picture"></div>
+ <div id="bottom">
+  <div id="steps"><button id="blue" class="primary">10</button><p id="caption" aria-live="polite">Нажимайте на цифры</p></div>
+  <nav id="destinations" hidden aria-label="Куда вернуться">
+   <button id="begin">Начало</button>
+   <button id="playAgain">Игры</button>
+   <button id="talkAgain">Финал</button>
+   <button id="leave">Выход</button>
+  </nav>
+ </div>
+</main>
+<div role="status" id="toast"></div>
+<script src="art.js"></script>
+<script src="team.js"></script>
+<script src="table.js"></script>
+<script src="arcade.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
